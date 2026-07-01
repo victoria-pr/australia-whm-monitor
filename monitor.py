@@ -10,7 +10,7 @@ CHAT_ID = os.environ["CHAT_ID"]
 
 
 def telegram(message):
-    requests.post(
+    response = requests.post(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
         json={
             "chat_id": CHAT_ID,
@@ -19,6 +19,12 @@ def telegram(message):
         },
         timeout=30,
     )
+
+    print("Status Code:", response.status_code)
+    print("Respuesta Telegram:")
+    print(response.text)
+
+    response.raise_for_status()
 
 
 response = requests.get(
@@ -39,11 +45,12 @@ if not match:
 
 status = match.group(1).upper()
 
-print(status)
+print("Estado detectado:", status)
+print("Enviando mensaje de prueba a Telegram...")
 
-if True:
-    telegram(
-        "🚨🚨🚨\n\n"
-        "<b>¡¡ESPAÑA ESTÁ OPEN!!</b>\n\n"
-        "Entra inmediatamente en ImmiAccount para solicitar la Work and Holiday Visa."
-    )
+# PRUEBA TEMPORAL
+telegram(
+    f"🧪 Prueba del monitor\n\n"
+    f"Estado detectado para España: {status}\n\n"
+    f"Si recibes este mensaje, el bot está correctamente configurado."
+)
