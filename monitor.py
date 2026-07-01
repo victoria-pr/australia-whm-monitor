@@ -41,7 +41,7 @@ status = match.group(1).upper()
 
 print(status)
 
-if status == "OPEN":
+if True:
     telegram(
         "🚨🚨🚨\n\n"
         "<b>¡¡ESPAÑA ESTÁ OPEN!!</b>\n\n"
